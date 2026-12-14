@@ -57,3 +57,9 @@ test('applies nested defaults to a minimal config', () => {
   assert.equal(config.watchdog.checkIntervalMinutes, 10);
   assert.deepEqual(config.selfHealing.commands, []);
 });
+
+test('loads the provider SDK and constructs a client without making a request', () => {
+  const { OpenAIClient } = require('../dist/llm/openai-client');
+  const config = normalizeConfig({ provider: { apiKey: 'fixture' } });
+  assert.doesNotThrow(() => new OpenAIClient(console, config.provider));
+});
