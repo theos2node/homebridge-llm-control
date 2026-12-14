@@ -138,15 +138,15 @@ const automationSchema = z.object({
 
 const rootSchema = z.object({
   name: z.string().default('LLM Control'),
-  provider: providerSchema.default({}),
-  messaging: telegramSchema.default({ enabled: false }),
-  ntfy: ntfySchema.default({ enabled: false }),
-  discordWebhook: discordWebhookSchema.default({ enabled: false }),
-  homebridgeControl: homebridgeControlSchema.default({}),
-  operations: operationsSchema.default({}),
-  monitoring: monitoringSchema.default({}),
-  watchdog: watchdogSchema.default({}),
-  selfHealing: selfHealingSchema.default({}),
+  provider: providerSchema.prefault({}),
+  messaging: telegramSchema.prefault({}),
+  ntfy: ntfySchema.prefault({}),
+  discordWebhook: discordWebhookSchema.prefault({}),
+  homebridgeControl: homebridgeControlSchema.prefault({}),
+  operations: operationsSchema.prefault({}),
+  monitoring: monitoringSchema.prefault({}),
+  watchdog: watchdogSchema.prefault({}),
+  selfHealing: selfHealingSchema.prefault({}),
   // Homebridge UI can save placeholder rows; we sanitize these in normalizeConfig.
   automations: z.array(z.unknown()).default([]),
 });

@@ -44,3 +44,22 @@ test('rejects invalid schedules before runtime initialization', () => {
     /Invalid configuration/,
   );
 });
+
+test('applies nested defaults to a minimal config', () => {
+  const config = normalizeConfig({});
+  assert.equal(config.provider.model, 'gpt-4.1-mini');
+  assert.equal(config.messaging.enabled, false);
+  assert.deepEqual(config.messaging.allowedChatIds, []);
+  assert.equal(config.homebridgeControl.enabled, true);
+  assert.equal(config.ntfy.serverUrl, 'https://ntfy.sh');
+  assert.equal(config.operations.restartEveryHours, 12);
+  assert.equal(config.monitoring.dailyMonitoringTime, '09:00');
+  assert.equal(config.watchdog.checkIntervalMinutes, 10);
+  assert.deepEqual(config.selfHealing.commands, []);
+});
+
+test('loads the provider SDK and constructs a client without making a request', () => {
+  const { OpenAIClient } = require('../dist/llm/openai-client');
+  const config = normalizeConfig({ provider: { apiKey: 'fixture' } });
+  assert.doesNotThrow(() => new OpenAIClient(console, config.provider));
+});
